@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>機種予想率TOP10</title>
+
+    <style>
+    body {
+        font-family: sans-serif;
+        background: #f5f5f5;
+        padding: 12px;
+        margin: 0;
+        box-sizing: border-box;
+        overflow-x: hidden;
+    }
+    h1 {
+    font-size: 24px;
+    }
+    h2 {
+    font-size: 24px;
+    }
+    .predict-date{
+        font-size:18px;
+        font-weight:bold;
+        margin-bottom:18px;
+        color:#444;
+    }
+    .menu-button {
+    display: block;
+    background: #333;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    padding: 18px;
+    margin: 16px 0;
+    border-radius: 12px;
+    font-size: 24px;
+    font-weight: bold;
+    }
+    .link-row{
+        margin-top:10px;
+        line-height:1.4;
+    }
+
+    .link-rate{
+        color:#1565ff;
+        font-weight:bold;
+        margin-left:20px;
+    }
+    .back {
+    display: block;
+    margin-bottom: 16px;
+    color: #333;
+    font-size: 18px;
+    }
+
+    .machine_rank_list{
+        font-size:12px;
+        line-height:1.8;
+        margin-bottom:15px;
+    }
+    .rank_top3{
+        color:#d00000;
+        font-weight:bold;
+    }
+
+    .rank-top{
+        color:#d60000;
+        font-weight:bold;
+    }
+
+    .total-card-link{
+        display:block;
+        text-decoration:none;
+        color:inherit;
+    }
+
+    .total-card{
+        background:white;
+        border-radius:12px;
+        padding:14px;
+        margin:12px 0;
+        box-shadow:0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .total-rank{
+        font-size:18px;
+        font-weight:bold;
+    }
+
+    .total-main{
+        font-size:18px;
+        font-weight:bold;
+        margin-top:4px;
+    }
+
+    .total-main span{
+        font-size:18px;
+    }
+
+    .total-score{
+        font-size:18px;
+        font-weight:bold;
+        color:#d60000;
+        margin-top:6px;
+    }
+
+    .total-sub{
+        font-size:12px;
+        margin-top:4px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 10px;
+        padding: 10px;
+        margin: 10px 0;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        display: block;
+        overflow: hidden;
+    }
+    .rank {
+    font-size: 22px;
+    font-weight: bold;
+    }
+    .score {
+    color: #d00000;
+    font-weight: bold;
+    }
+    .prev-top3-box {
+        background: #fff8dc;
+        border-left: 5px solid orange;
+        padding: 4px;
+        margin-bottom: 8px;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+    .prev-top3-info {
+        display: grid;
+        grid-template-columns: 130px 170px 130px 150px;
+        column-gap: 10px;
+        margin-top: 2px;
+    }
+
+    @media (max-width: 600px) {
+        .prev-top3-info {
+            grid-template-columns: 1fr 1fr;
+            column-gap: 12px;
+            row-gap: 2px;
+        }
+    }
+
+    .card {
+        width: 100%;
+        max-width: none;
+        box-sizing: border-box;
+        display: block;
+        clear: both;
+        float: none;
+    }
+
+    @media screen and (max-width: 600px) {
+        body {
+            padding: 4px;
+            overflow-x: hidden;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 100%;
+            margin: 10px 0;
+            padding: 4px;
+            box-sizing: border-box;
+        }
+
+        .link-line {
+            white-space: normal;
+            word-break: keep-all;
+            font-size: 14px;
+            line-height: 1.35;
+        }
+    }
+
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    body > div,
+    .section {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        clear: both;
+    }
+
+    .card {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 12px 0 !important;
+        float: none !important;
+        clear: both !important;
+    }
+
+    .card .card {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .section > .card {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+    
+    .revival-box{
+        margin-top:8px;
+        margin-bottom:8px;
+    }
+
+    .revival-title{
+        font-size:14px;
+        font-weight:bold;
+        margin-bottom:4px;
+    }
+
+    .revival-number{
+        font-size:14px;
+        color:#0066ff;
+        font-weight:bold;
+    }
+
+    .trap-box{
+        margin-top:8px;
+        margin-bottom:8px;
+    }
+
+    .trap-title{
+        font-size:14px;
+        font-weight:bold;
+        margin-bottom:4px;
+    }
+
+    .trap-number{
+        font-size:14px;
+        color:#0066ff;
+        font-weight:bold;
+    }
+
+    .revival-title,
+    .trap-title{
+        font-size:14px;
+        font-weight:bold;
+        margin-top:10px;
+        margin-bottom:4px;
+    }
+
+    .revival-number,
+    .trap-number{
+        font-size:14px;
+        color:#0066ff;
+        font-weight:bold;
+        margin-bottom:10px;
+    }
+
+    .detect-text{
+        color:#0066ff;
+        font-weight:bold;
+    }
+
+    .bottom-info{
+        font-size:14px;
+        line-height:1.25;
+    }
+
+    .prev-label{
+        display:inline-block;
+        width:90px;
+        text-align:right;
+    }
+
+    .prev-value{
+        display:inline-block;
+        width:80px;
+    }
+
+    </style>
+    
+</head>
+<body><nav class="v562-nav"><a href="#v600-top-today">本日TOP10</a>　<a href="#v600-top-yesterday">昨日TOP10</a></nav><section id="v600-top-today"><h2>本日機種予想率TOP10：2026-12-23</h2>
+<a class="back" href="index_link.html">← メニューへ戻る</a>
+<h1>機種予想率TOP10</h1>
+<div class="predict-date">予想日：2026-12-23</div>
+<h2>全機種 機種予想率TOP10</h2>
+
+    <a class="total-card-link" href="banchou banzuke_link.html#machine-1231">
+    <div class="total-card">
+    <div class="total-rank">🥇 1位</div>
+    <div class="total-main">1231番台 <span>(番長 番付)</span></div>
+    <div class="total-score">選出pt:+9.32pt</div>
+    <div class="total-sub">5日pt:+7（5件）　7日pt:+9（7件）
+    ／ 機種7位・本命</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="banchou banzuke_link.html#machine-1235">
+    <div class="total-card">
+    <div class="total-rank">🥈 2位</div>
+    <div class="total-main">1235番台 <span>(番長 番付)</span></div>
+    <div class="total-score">選出pt:+9.32pt</div>
+    <div class="total-sub">5日pt:+7（5件）　7日pt:+9（7件）
+    ／ 機種8位・対抗</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="kaguya_link.html#machine-1183">
+    <div class="total-card">
+    <div class="total-rank">🥉 3位</div>
+    <div class="total-main">1183番台 <span>(かぐや様は告らせたい)</span></div>
+    <div class="total-score">選出pt:+8.76pt</div>
+    <div class="total-sub">5日pt:+6（5件）　7日pt:+9（7件）
+    ／ 機種6位・本命</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="banchou banzuke_link.html#machine-1229">
+    <div class="total-card">
+    <div class="total-rank"> 4位</div>
+    <div class="total-main">1229番台 <span>(番長 番付)</span></div>
+    <div class="total-score">選出pt:+8.12pt</div>
+    <div class="total-sub">5日pt:+7（5件）　7日pt:+7（7件）
+    ／ 機種5位・穴</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="jyuou_link.html#machine-1154">
+    <div class="total-card">
+    <div class="total-rank"> 5位</div>
+    <div class="total-main">1154番台 <span>(獣王)</span></div>
+    <div class="total-score">選出pt:+8.12pt</div>
+    <div class="total-sub">5日pt:+7（5件）　7日pt:+7（7件）
+    ／ 機種7位・本命</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="seiya_link.html#machine-1208">
+    <div class="total-card">
+    <div class="total-rank"> 6位</div>
+    <div class="total-main">1208番台 <span>(星矢)</span></div>
+    <div class="total-score">選出pt:+8.04pt</div>
+    <div class="total-sub">5日pt:+9（5件）　7日pt:+5（7件）
+    ／ 機種3位・本命</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="karakuri_link.html#machine-1188">
+    <div class="total-card">
+    <div class="total-rank"> 7位</div>
+    <div class="total-main">1188番台 <span>(からくりサーカス)</span></div>
+    <div class="total-score">選出pt:+7.52pt</div>
+    <div class="total-sub">5日pt:+7（5件）　7日pt:+6（7件）
+    ／ 機種2位・本命</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="seiya_link.html#machine-1209">
+    <div class="total-card">
+    <div class="total-rank"> 8位</div>
+    <div class="total-main">1209番台 <span>(星矢)</span></div>
+    <div class="total-score">選出pt:+7.00pt</div>
+    <div class="total-sub">5日pt:+5（5件）　7日pt:+7（7件）
+    ／ 機種1位・対抗</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="karakuri_link.html#machine-1186">
+    <div class="total-card">
+    <div class="total-rank"> 9位</div>
+    <div class="total-main">1186番台 <span>(からくりサーカス)</span></div>
+    <div class="total-score">選出pt:+5.88pt</div>
+    <div class="total-sub">5日pt:+3（5件）　7日pt:+7（7件）
+    ／ 機種4位・対抗</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="kaguya_link.html#machine-1179">
+    <div class="total-card">
+    <div class="total-rank"> 10位</div>
+    <div class="total-main">1179番台 <span>(かぐや様は告らせたい)</span></div>
+    <div class="total-score">選出pt:+5.84pt</div>
+    <div class="total-sub">5日pt:+4（5件）　7日pt:+6（7件）
+    ／ 機種3位・対抗</div>
+    </div>
+    </a>
+<div style="font-size:12px;line-height:1.5">各機種のB方式による本命・対抗・穴から、選出pt順に最大10台。条件未達の台で補充しません。総合ptへの加算なし。</div>
+</section><section id="v600-top-yesterday"><h2>昨日機種予想率TOP10（現在のコードで再計算）：2026-12-22</h2>
+
+<h1>機種予想率TOP10</h1>
+<div class="predict-date">予想日：2026-12-22</div>
+<h2>全機種 機種予想率TOP10</h2>
+
+    <a class="total-card-link" href="seiya_link.html#v562-yesterday-machine-1206">
+    <div class="total-card">
+    <div class="total-rank">🥇 1位</div>
+    <div class="total-main">1206番台 <span>(星矢)</span></div>
+    <div class="total-score">選出pt:+9.92pt</div>
+    <div class="total-sub">5日pt:+7（5件）　7日pt:+10（7件）
+    ／ 機種1位・本命</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="jyuou_link.html#v562-yesterday-machine-1150">
+    <div class="total-card">
+    <div class="total-rank">🥈 2位</div>
+    <div class="total-main">1150番台 <span>(獣王)</span></div>
+    <div class="total-score">選出pt:+9.32pt</div>
+    <div class="total-sub">5日pt:+7（5件）　7日pt:+9（7件）
+    ／ 機種7位・本命</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="banchou banzuke_link.html#v562-yesterday-machine-1232">
+    <div class="total-card">
+    <div class="total-rank">🥉 3位</div>
+    <div class="total-main">1232番台 <span>(番長 番付)</span></div>
+    <div class="total-score">選出pt:+8.72pt</div>
+    <div class="total-sub">5日pt:+7（5件）　7日pt:+8（7件）
+    ／ 機種8位・本命</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="banchou banzuke_link.html#v562-yesterday-machine-1230">
+    <div class="total-card">
+    <div class="total-rank"> 4位</div>
+    <div class="total-main">1230番台 <span>(番長 番付)</span></div>
+    <div class="total-score">選出pt:+8.16pt</div>
+    <div class="total-sub">5日pt:+6（5件）　7日pt:+8（7件）
+    ／ 機種7位・対抗</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="kaguya_link.html#v562-yesterday-machine-1178">
+    <div class="total-card">
+    <div class="total-rank"> 5位</div>
+    <div class="total-main">1178番台 <span>(かぐや様は告らせたい)</span></div>
+    <div class="total-score">選出pt:+7.60pt</div>
+    <div class="total-sub">5日pt:+5（5件）　7日pt:+8（6件）
+    ／ 機種6位・本命</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="karakuri_link.html#v562-yesterday-machine-1187">
+    <div class="total-card">
+    <div class="total-rank"> 6位</div>
+    <div class="total-main">1187番台 <span>(からくりサーカス)</span></div>
+    <div class="total-score">選出pt:+7.56pt</div>
+    <div class="total-sub">5日pt:+6（5件）　7日pt:+7（6件）
+    ／ 機種4位・本命</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="kaguya_link.html#v562-yesterday-machine-1179">
+    <div class="total-card">
+    <div class="total-rank"> 7位</div>
+    <div class="total-main">1179番台 <span>(かぐや様は告らせたい)</span></div>
+    <div class="total-score">選出pt:+7.00pt</div>
+    <div class="total-sub">5日pt:+5（5件）　7日pt:+7（6件）
+    ／ 機種3位・対抗</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="jyuou_link.html#v562-yesterday-machine-1152">
+    <div class="total-card">
+    <div class="total-rank"> 8位</div>
+    <div class="total-main">1152番台 <span>(獣王)</span></div>
+    <div class="total-score">選出pt:+6.44pt</div>
+    <div class="total-sub">5日pt:+4（5件）　7日pt:+7（7件）
+    ／ 機種4位・対抗</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="gojieva_link.html#v562-yesterday-machine-1261">
+    <div class="total-card">
+    <div class="total-rank"> 9位</div>
+    <div class="total-main">1261番台 <span>(ゴジエヴァ)</span></div>
+    <div class="total-score">選出pt:+5.80pt</div>
+    <div class="total-sub">5日pt:+5（5件）　7日pt:+5（7件）
+    ／ 機種8位・本命</div>
+    </div>
+    </a>
+    <a class="total-card-link" href="gojieva_link.html#v562-yesterday-machine-1259">
+    <div class="total-card">
+    <div class="total-rank"> 10位</div>
+    <div class="total-main">1259番台 <span>(ゴジエヴァ)</span></div>
+    <div class="total-score">選出pt:+5.28pt</div>
+    <div class="total-sub">5日pt:+3（5件）　7日pt:+6（7件）
+    ／ 機種4位・対抗</div>
+    </div>
+    </a>
+<div style="font-size:12px;line-height:1.5">各機種のB方式による本命・対抗・穴から、選出pt順に最大10台。条件未達の台で補充しません。総合ptへの加算なし。</div>
+</section></body>
+</html>
